@@ -155,11 +155,12 @@ function liga4(){if(!raf4)raf4=requestAnimationFrame(quadro4)}
 const menu=$('menu');menu.addEventListener('click',e=>{if(e.target.closest('a'))menu.open=false});addEventListener('pointerdown',e=>{if(menu.open&&!menu.contains(e.target))menu.open=false});addEventListener('keydown',e=>{if(e.key==='Escape')menu.open=false});
 const ob4=new IntersectionObserver(l=>{for(const e of l)e.isIntersecting?perto4.add(e.target):perto4.delete(e.target);if(perto4.size)liga4()},{rootMargin:'15%'});ob4.observe($('plano'));ob4.observe($('onde'));ob4.observe($('empresas'));ob4.observe($('quem'));ob4.observe($('comecar'));
 /* Pagina para empresas: mesma folha, endereco proprio */
-const titulo=document.title;let yCasa=0;
+const vid=$('vid'),titulo=document.title;let yCasa=0;
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('a[href="#para-empresas"]'))yCasa=scrollY},true);
+$('pausa').onclick=()=>vid.paused?vid.play():vid.pause();vid.onplay=()=>$('pausa').textContent=T('Pausar');vid.onpause=()=>$('pausa').textContent=T('Ver vídeo');
 function pagina(){const h=location.hash,e=h==='#para-empresas',c=document.body.classList;if(e===c.contains('na-empresa'))return;c.toggle('na-empresa',e);document.title=e?T('Vacinas para empresas')+' · Mil Vacinas':titulo;
-  if(e){doc.scrollTo({top:0,behavior:'instant'});}
-  else{dispatchEvent(new Event('resize'));const a=h&&$(h.slice(1));requestAnimationFrame(()=>a&&h!=='#empresas'||a&&!yCasa?a.scrollIntoView({behavior:'instant'}):doc.scrollTo({top:yCasa,behavior:'instant'}))}}
+  if(e){doc.scrollTo({top:0,behavior:'instant'});if(menos.matches)vid.onpause();else vid.play().catch(()=>vid.onpause())}
+  else{vid.pause();dispatchEvent(new Event('resize'));const a=h&&$(h.slice(1));requestAnimationFrame(()=>a&&h!=='#empresas'||a&&!yCasa?a.scrollIntoView({behavior:'instant'}):doc.scrollTo({top:yCasa,behavior:'instant'}))}}
 // endereços das seções do site anterior continuam funcionando
 const antigos={'vaccines-section':'vacinas','home-vaccination':'casa','plan-section':'plano','companies-section':'empresas','team-section':'quem','space-section':'fotos','how-it-works':'na-clinica',contact:'onde',home:'inicio'};
 function ancora(){const n=antigos[location.hash.slice(1)];if(n)location.replace('#'+n)}
